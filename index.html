@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Taste Fish & Chicken</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffdf7;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(90deg, #f59e0b, #b45309);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+    nav .nav-links {
+      display: flex;
+    }
+    nav .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav .nav-links a:hover { color: #fde68a; }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      nav .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #b45309;
+        flex-direction: column;
+        width: 200px;
+        display: none;
+      }
+      nav .nav-links.active { display: flex; }
+      nav .nav-links a { margin: 1rem; }
+      .hamburger { display: block; }
+    }
+
+    /* Hero */
+    header {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #ff8c00;
+      text-shadow: 3px 3px 12px rgba(0,0,0,0.9);
+      z-index: 1;
+    }
+    header p {
+      font-size: 1.6rem;
+      margin-top: 1rem;
+      font-weight: 500;
+      z-index: 1;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(45deg, #fbbf24, #f59e0b);
+      color: #fff;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: 0.3s;
+      z-index: 1;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #fde68a, #f59e0b);
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      color: #b45309;
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      position: relative;
+    }
+    section h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: #f59e0b;
+      display: block;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* About */
+    #about p {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* Menu */
+    .menu-category { margin-bottom: 4rem; }
+    .menu-category h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #d97706;
+      text-align: center;
+    }
+    .menu-list { list-style: none; }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+      transition: 0.3s;
+    }
+    .menu-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+    .menu-item .info { flex: 1; }
+    .menu-item span {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #b45309;
+    }
+    .menu-item .desc {
+      font-size: 0.9rem;
+      color: #555;
+      display: none;
+      margin: 5px 0;
+    }
+    .menu-item strong { color: #f59e0b; font-size: 1.1rem; }
+    .menu-item:hover {
+      background: #fff7ed;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .menu-item:hover img {
+      width: 160px;
+      height: 160px;
+    }
+    .menu-item:hover .desc { display: block; }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: linear-gradient(145deg, #fff8e1, #fde68a);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+    .service-card i {
+      font-size: 3rem;
+      color: #f59e0b;
+      margin-bottom: 1rem;
+    }
+    .service-card h4 { font-size: 1.5rem; margin-bottom: 1rem; color: #b45309; }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Visit Us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .visit-info { font-size: 1.1rem; line-height: 2; }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 15px;
+    }
+    @media (max-width: 768px) {
+      .visit-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sticky Socials */
+    .sticky-socials {
+      position: fixed;
+      top: 40%;
+      right: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1001;
+    }
+    .sticky-socials a {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 1.3rem;
+      transition: 0.3s;
+    }
+    .sticky-socials a:hover { transform: scale(1.15); }
+    .whatsapp { background: #25D366; }
+    .tiktok { background: #000; }
+    .instagram { background: #C13584; }
+    .facebook { background: #1877f2; }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Golden Taste</div>
+    <div class="hamburger"><i class="fas fa-bars"></i></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#services">Services</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <h1>Golden Taste Fish & Chicken</h1>
+    <p>Flavors that linger, moments to savor.</p>
+    <a href="#menu" class="btn">See Our Menu</a>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      At Golden Taste Fish & Chicken, we serve crispy, golden fried chicken and the freshest fish in town. 
+      Our meals are prepared with love, tradition, and a touch of golden flavor that makes every bite unforgettable.
+    </p>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="menu-category">
+      <h3>🐟 Fish Dishes</h3>
+      <ul class="menu-list">
+        <li class="menu-item"><img src="fish-lebleb.jpg"><div class="info"><span>Fish Lebleb</span><p class="desc">Spicy stir-fried fish cubes with Ethiopian herbs.</p><strong>ETB 250</strong></div></li>
+        <li class="menu-item"><img src="fish-dulet.jpg"><div class="info"><span>Fish Dulet</span><p class="desc">Minced fish sautéed with onions & butter.</p><strong>ETB 220</strong></div></li>
+        <li class="menu-item"><img src="fish-goolash.jpg"><div class="info"><span>Fish Goolash</span><p class="desc">Crispy fried fish served golden brown.</p><strong>ETB 200</strong></div></li>
+        <li class="menu-item"><img src="fish-stew.jpg"><div class="info"><span>Fish Stew</span><p class="desc">Hearty fish stew with spices & veggies.</p><strong>ETB 260</strong></div></li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>🍗 Chicken Dishes</h3>
+      <ul class="menu-list">
+        <li class="menu-item"><img src="chicken-golden-blue.jpg"><div class="info"><span>Chicken Golden Blue</span><p class="desc">Stuffed chicken breast with cheese & herbs.</p><strong>ETB 280</strong></div></li>
+        <li class="menu-item"><img src="chicken-leg.jpg"><div class="info"><span>Chicken Leg</span><p class="desc">Juicy marinated chicken leg.</p><strong>ETB 180</strong></div></li>
+        <li class="menu-item"><img src="roasted-chicken.jpg"><div class="info"><span>Roasted Chicken</span><p class="desc">Perfectly seasoned and roasted whole chicken.</p><strong>ETB 300</strong></div></li>
+        <li class="menu-item"><img src="chicken-breast.jpg"><div class="info"><span>Chicken Breast</span><p class="desc">Tender grilled chicken breast fillet.</p><strong>ETB 200</strong></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+      <div class="service-card"><i class="fas fa-truck"></i><h4>Delivery</h4><p>Enjoy our golden meals delivered straight to your door.</p></div>
+      <div class="service-card"><i class="fas fa-box"></i><h4>Pickup</h4><p>Order ahead and pick up your meal fresh and hot.</p></div>
+      <div class="service-card"><i class="fas fa-utensils"></i><h4>Dine In</h4><p>Join us in-house and savor the flavors with family & friends.</p></div>
+    </div>
+  </section>
+
+  <!-- Visit Us -->
+  <section id="visit">
+    <h2>Visit Us</h2>
+    <div class="visit-grid">
+      <div class="visit-info">
+        <p>📍 <a href="https://maps.app.goo.gl/7yd1HTeSoqSe1h9q8" target="_blank">Find us on Google Maps</a></p>
+        <p>⏰ Open 24/7</p>
+        <p>📞 0924148846</p>
+        <p>📧 goldentastefishchicken@gmail.com</p>
+      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.051786!2d38.7469!3d9.0222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMDEnMjAuMCJOIDM4wrA0NCc1MC4wIkU!5e0!3m2!1sen!2set!4v0000000000"></iframe>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p style="text-align:center;">We’re here 24/7 – call, message us on WhatsApp, or reach out on social media.</p>
+  </section>
+
+  <!-- Sticky Socials -->
+  <div class="sticky-socials">
+    <a href="https://wa.me/251924148846" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="tiktok"><i class="fab fa-tiktok"></i></a>
+    <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Golden Taste Fish & Chicken. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+</body>
+</html>
